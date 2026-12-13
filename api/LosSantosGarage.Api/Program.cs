@@ -13,7 +13,7 @@ builder.Services.AddOpenApi();
 var connectionString = builder.Configuration.GetConnectionString("GarageDb") ?? throw new InvalidOperationException("Connection string not found");
 
 builder.Services.AddDbContext<GarageDbContext>(options =>
-    options.UseSqlServer(connectionString));
+    options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
 
 var app = builder.Build();
 
